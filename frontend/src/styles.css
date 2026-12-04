@@ -9,6 +9,9 @@
   --冰深: #2a8fb0;
   --洋红: #d6408f;
   --坞: #0e1118;
+  --绿: #1a7a4c;
+  --红: #c0392b;
+  --黄: #b7791f;
 }
 * { box-sizing: border-box; }
 body {
@@ -112,6 +115,7 @@ button {
 }
 button.主 { background: var(--洋红); border-color: var(--洋红); color: #fff; }
 button.次主 { background: var(--冰深); border-color: var(--冰深); color: #fff; }
+button.红主 { background: var(--红); border-color: var(--红); color: #fff; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 .格 { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .格 .项 {
@@ -128,12 +132,95 @@ th, td { padding: 9px 10px; border-bottom: 1px solid var(--线); text-align: lef
 th { background: #eef3f9; color: var(--次); font-weight: 600; }
 .空 { color: var(--次); }
 .错 { color: #a33; white-space: pre-wrap; }
-.过 { color: #1a7a4c; font-weight: 700; }
+.过 { color: var(--绿); font-weight: 700; }
 .漂 { color: var(--洋红); font-weight: 700; }
+
+/* ===== 桥口容量闸 ===== */
+.容徽行 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.容徽 {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--线); background: #fff; border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--墨);
+}
+.容徽.绿 { border-color: #9fd3b6; background: #f1f9f4; }
+.容徽.红 { border-color: #e6b3b3; background: #fdf0f0; color: #8a1f1f; }
+.容徽.黄 { border-color: #e3c98f; background: #fdf7e8; color: #7a5410; }
+.容徽.灰 { color: var(--次); }
+.容徽名 { color: var(--次); font-weight: 700; }
+.容徽数 { font-size: 15px; font-family: Syne, sans-serif; }
+.容徽条 { width: 72px; height: 8px; border-radius: 999px; background: #e3e9f2; overflow: hidden; display: inline-block; }
+.容徽条 i { display: block; height: 100%; border-radius: 999px; background: var(--绿); transition: width .25s ease; }
+.容徽.红 .容徽条 i { background: var(--红); }
+.容徽.黄 .容徽条 i { background: var(--黄); }
+.容徽态 { font-size: 12px; }
+
+.闸选行 { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.闸选行 label { font-weight: 600; font-size: 14px; }
+.闸选行 select {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--线);
+  border-radius: 8px; background: #fff; min-width: 280px; max-width: 520px;
+}
+.量法签 {
+  font-size: 12px; color: var(--冰深); background: #eaf6fb;
+  border: 1px solid #b9e0ef; border-radius: 999px; padding: 4px 10px; font-weight: 600;
+}
+.闸仪 {
+  display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
+  border: 1px solid var(--线); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px;
+  background: linear-gradient(120deg, #f6fafd, #eef3f9);
+}
+.闸仪.绿 { border-color: #9fd3b6; box-shadow: inset 0 0 0 1px rgba(26,122,76,0.08); }
+.闸仪.红 { border-color: #e6b3b3; background: linear-gradient(120deg, #fdf3f3, #fbeaea); }
+.闸仪.黄 { border-color: #e3c98f; background: linear-gradient(120deg, #fefaf0, #fbf3df); }
+.闸仪数 { display: flex; align-items: baseline; gap: 6px; }
+.闸仪大 { font-family: Syne, sans-serif; font-size: 64px; font-weight: 800; line-height: 1; color: var(--绿); }
+.闸仪.红 .闸仪大 { color: var(--红); }
+.闸仪.黄 .闸仪大 { color: var(--黄); }
+.闸仪斜 { font-family: Syne, sans-serif; font-size: 26px; color: var(--次); font-weight: 700; }
+.闸仪右 { min-width: 0; }
+.闸条大 { height: 16px; border-radius: 999px; background: #dde5f0; overflow: hidden; }
+.闸条大 i { display: block; height: 100%; border-radius: 999px; background: var(--绿); transition: width .3s ease; }
+.闸仪.红 .闸条大 i { background: var(--红); }
+.闸仪.黄 .闸条大 i { background: var(--黄); }
+.闸仪态 { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 13px; color: var(--次); align-items: center; }
+.灯签 { font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.灯签.绿 { color: var(--绿); background: #e4f4ea; }
+.灯签.红 { color: var(--红); background: #fbe6e3; }
+.灯签.黄 { color: var(--黄); background: #f8eecd; }
+.闸小标题 { margin: 18px 0 8px; font-size: 15px; font-family: Syne, sans-serif; }
+.对拍行 { margin-bottom: 8px; }
+.对拍果 { font-weight: 700; font-size: 14px; }
+.证签行 { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+code.证签 {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 12px; background: #eef3f9; border: 1px solid var(--线);
+  border-radius: 6px; padding: 3px 8px; color: var(--冰深);
+}
+.拒盒 {
+  border: 1px solid #e6b3b3; background: #fdf0f0; color: #8a1f1f;
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+}
+.拒盒题 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.错码签 {
+  background: var(--红); color: #fff; font-weight: 800; font-size: 12px;
+  border-radius: 6px; padding: 3px 8px; letter-spacing: 0.04em;
+}
+.原因签 { font-size: 12px; background: #f7d9d5; border-radius: 999px; padding: 2px 10px; }
+.拒盒行 { font-size: 13px; line-height: 1.9; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.拒盒 code {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  background: #fff; border: 1px solid #ecc9c4; border-radius: 6px; padding: 1px 6px;
+}
+.成盒 {
+  border: 1px solid #9fd3b6; background: #eef8f2; color: #145c38;
+  border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-weight: 600; font-size: 14px;
+}
 @media (max-width: 860px) {
   .壳 { grid-template-columns: 1fr; }
   .右坞 { order: 0; height: auto; position: relative; border-left: 0; border-bottom: 1px solid #243044; }
   .坞导 { flex-direction: row; overflow-x: auto; }
   .坞导 a { border-right: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
   .坞导 a.亮 { border-bottom-color: var(--洋红); }
+  .闸仪 { grid-template-columns: 1fr; gap: 12px; }
+  .闸选行 select { min-width: 0; width: 100%; }
 }

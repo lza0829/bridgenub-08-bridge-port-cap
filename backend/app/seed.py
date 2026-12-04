@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 桥纽栈
+from app.modules import 桥纽栈, 桥口容量闸 as 容量闸
 
 空桩说明 = {
     "对端半截回滚": "空桩待实装",
@@ -9,7 +9,7 @@ from app.modules import 桥纽栈
     "忙点拆缆拒": "空桩待实装",
     "跨域串挂禁": "空桩待实装",
     "对端幂等键": "空桩待实装",
-    "桥口容量闸": "空桩待实装",
+    "桥口容量闸": "已实装：计数册容量闸（容内钉满 / 超容再挂 / 半截清残 / 邻桥串票闭闸）",
     "维护冻挂写": "空桩待实装",
     "邻域挂缆禁串": "空桩待实装",
     "挂缆超时作废": "空桩待实装",
@@ -26,17 +26,24 @@ from app.modules import 桥纽栈
     "口掩码继承": "空桩待实装"
 }
 
+已实装 = {"桥口容量闸"}
+
+
 def 初始化库() -> None:
     c = 连接()
     try:
         桥纽栈.初始化(c)
+        容量闸.初始化(c)
         for 名, 说明 in 空桩说明.items():
+            态 = "实装" if 名 in 已实装 else "空"
             c.execute(
-                "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
-                (名, 说明, "空"),
+                "INSERT INTO 空桩(名,说明,态) VALUES(?,?,?) "
+                "ON CONFLICT(名) DO UPDATE SET 说明=excluded.说明, 态=excluded.态",
+                (名, 说明, 态),
             )
         if c.execute("SELECT COUNT(*) FROM 网域袋").fetchone()[0] == 0:
             桥纽栈.演示清台(c)
+            容量闸.清台(c)
         else:
             c.commit()
     finally:

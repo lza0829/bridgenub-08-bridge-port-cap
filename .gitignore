@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+_cap_testdata/
+*.db
+*.sqlite3
+
+# Node / frontend
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+*.swp

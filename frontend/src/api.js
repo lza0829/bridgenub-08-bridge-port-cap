@@ -19,6 +19,11 @@ export async function 发(path, body = {}) {
   } catch {
     data = { raw: t };
   }
-  if (!r.ok) throw new Error(data.detail || t || r.statusText);
+  if (!r.ok) {
+    const e = new Error(data.detail || t || r.statusText);
+    e.status = r.status;
+    e.data = data; // 容量闸拒回携带 错码/文案/容证号/在册容证，供红框对拍
+    throw e;
+  }
   return data;
 }
